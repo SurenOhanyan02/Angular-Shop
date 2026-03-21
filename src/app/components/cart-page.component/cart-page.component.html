@@ -1,0 +1,35 @@
+<a routerLink="/products" class="back-btn">← Back to products</a>
+
+<h1>Your Cart</h1>
+
+@if (cartService.cartItems().length) {
+  <div class="cart-list">
+    @for (item of cartService.cartItems(); track item.product.id) {
+      <div class="cart-item">
+        <img [src]="item.product.image" [alt]="item.product.title">
+
+        <div class="info">
+          <h3>{{ item.product.title | titlecase }}</h3>
+          <p>{{ item.product.price | currency }}</p>
+
+          <div class="qty">
+            <button (click)="cartService.decrease(item.product.id)">-</button>
+            <span>{{ item.quantity }}</span>
+            <button (click)="cartService.increase(item.product.id)">+</button>
+          </div>
+
+          <button class="remove" (click)="cartService.remove(item.product.id)">
+            Remove
+          </button>
+        </div>
+      </div>
+    }
+
+    <div class="summary">
+      <h2>Total: {{ cartService.totalPrice() | currency }}</h2>
+      <button (click)="cartService.clearCart()">Clear Cart</button>
+    </div>
+  </div>
+} @else {
+  <p>Your cart is empty.</p>
+}

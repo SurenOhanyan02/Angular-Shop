@@ -1,0 +1,20 @@
+<form [formGroup]="form" class="filter-form">
+  <input
+    type="text"
+    formControlName="search"
+    placeholder="Search products">
+
+  <select formControlName="category">
+    <option value="all">All Categories</option>
+    <option value="men's clothing">Men's Clothing</option>
+    <option value="women's clothing">Women's Clothing</option>
+    <option value="electronics">Electronics</option>
+    <option value="jewelery">Jewelery</option>
+  </select>
+
+  <select formControlName="sort">
+    <option value="default">Default</option>
+    <option value="low">Price: Low to High</option>
+    <option value="high">Price: High to Low</option>
+  </select>
+</form>

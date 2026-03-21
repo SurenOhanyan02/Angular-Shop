@@ -1,0 +1,24 @@
+<a routerLink="/products" class="back-btn">← Back to products</a>
+
+@if (loading) {
+  <p>Loading product details...</p>
+}
+
+@if (error) {
+  <p class="error">{{ error }}</p>
+}
+
+@if (product) {
+  <div class="details-card">
+    <img [src]="product.image" [alt]="product.title">
+
+    <div class="details-info">
+      <h2>{{ product.title | titlecase }}</h2>
+      <p class="category">{{ product.category }}</p>
+      <p class="price">{{ product.price | currency }}</p>
+      <p>{{ product.description }}</p>
+
+      <button (click)="addToCart()">Add to Cart</button>
+    </div>
+  </div>
+}

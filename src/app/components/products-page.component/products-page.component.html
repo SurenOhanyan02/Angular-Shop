@@ -1,0 +1,66 @@
+<div class="page" [class.dark]="darkMode()">
+  <div class="header">
+    <h1>Angular Shop Pro</h1>
+
+    <div class="actions">
+      <button (click)="toggleDarkMode()">
+        {{ darkMode() ? 'Light Mode' : 'Dark Mode' }}
+      </button>
+
+      <a routerLink="/cart" class="cart-link">
+        Cart ({{ cartService.totalCount() }})
+      </a>
+    </div>
+  </div>
+
+  <app-product-filter
+    (filterChanged)="onFilterChange($event)">
+  </app-product-filter>
+
+  @if (loading) {
+    <p>Loading products...</p>
+  }
+
+  @if (error) {
+    <p class="error">{{ error }}</p>
+  }
+
+  @if (!loading && !error) {
+    <div class="grid">
+      @for (product of paginatedProducts(); track product.id) {
+        <div class="card">
+          <img [src]="product.image" [alt]="product.title">
+
+          <h3>{{ product.title | titlecase }}</h3>
+          <p class="category">{{ product.category }}</p>
+          <p class="price">{{ product.price | currency }}</p>
+
+          <div class="card-actions">
+            <button (click)="addToCart(product)">Add to Cart</button>
+            <a [routerLink]="['/products', product.id]">Details</a>
+          </div>
+        </div>
+      }
+    </div>
+
+    @if (filteredProducts().length) {
+      <div class="pagination">
+        <button (click)="prevPage()" [disabled]="currentPage === 1">
+          Prev
+        </button>
+
+        <span>Page {{ currentPage }} / {{ totalPages() }}</span>
+
+        <button
+          (click)="nextPage()"
+          [disabled]="currentPage === totalPages()">
+          Next
+        </button>
+      </div>
+    }
+
+    @if (!filteredProducts().length) {
+      <p>No products found.</p>
+    }
+  }
+</div>
