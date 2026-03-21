@@ -15,6 +15,7 @@ import {CartService} from '../../services/cart.service';
   styleUrl: './product-details-page.component.scss',
 })
 export class ProductDetailsPageComponent implements OnInit {
+ 
    private route = inject(ActivatedRoute);
   private productService = inject(ProductService);
   private cartService = inject(CartService);
