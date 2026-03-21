@@ -28,10 +28,10 @@ jobs:
         run: npm run build -- --base-href "/SurenOhanyan02.github.io/"
 
       - name: Copy 404 page
-        run: cp dist/angular-shop/browser/index.html dist/angular-shop/browser/404.html
+        run: cp dist/angular-shop/index.html dist/angular-shop/404.html
 
       - name: Deploy
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: dist/angular-shop/browser
+          publish_dir: dist/angular-shop
