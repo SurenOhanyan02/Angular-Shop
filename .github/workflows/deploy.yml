@@ -25,13 +25,16 @@ jobs:
         run: npm install
 
       - name: Build Angular
-        run: npx ng build --base-href "/Angular-Shop/"
+        run: npx ng build --base-href "/Angular-Shop/" --output-path docs
 
       - name: Copy 404 page
-        run: cp dist/angular-shop/index.html dist/angular-shop/404.html
+        run: cp docs/index.html docs/404.html
+
+      - name: Disable Jekyll
+        run: touch docs/.nojekyll
 
       - name: Deploy
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: dist/angular-shop
+          publish_dir: ./docs
